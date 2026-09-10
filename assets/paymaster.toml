@@ -315,6 +315,22 @@ start_byte = 0
 data_type = { Bytes = { length = 8 } }
 constraint = { EqualTo = [{ Bytes = "92fd260757ad7ab2" }] }
 
+# (Optional) Create the emissions destination ATA for the collateral claim
+[[domains.tx_variations.instructions]]
+program = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+required = false
+
+# (Optional) Pyron: lendingAccountWithdrawEmissionsWithSession — a withdraw-all
+# claims the collateral bank's emissions first, once lending emissions are on.
+[[domains.tx_variations.instructions]]
+program = "PyRon8FBSDSk6MxNKsZj2uZweBsa2nH5amyKnN6eN57"
+required = false
+
+[[domains.tx_variations.instructions.data]]
+start_byte = 0
+data_type = { Bytes = { length = 8 } }
+constraint = { EqualTo = [{ Bytes = "5cd2ff4a6011c343" }] }
+
 # Pyron: lendingAccountWithdrawWithSession
 [[domains.tx_variations.instructions]]
 program = "PyRon8FBSDSk6MxNKsZj2uZweBsa2nH5amyKnN6eN57"
@@ -335,7 +351,12 @@ start_byte = 0
 data_type = "U8"
 constraint = { EqualTo = [{ U8 = 28 }] }
 
-# (Optional) Pyron: lendingAccountWithdrawEmissionsWithSession — only a repay-all
+# (Optional) Create the emissions destination ATA for the repay claim
+[[domains.tx_variations.instructions]]
+program = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+required = false
+
+# (Optional) Pyron: lendingAccountWithdrawEmissionsWithSession — a repay-all
 # carries it, and the program won't close a balance holding emissions (6033).
 [[domains.tx_variations.instructions]]
 program = "PyRon8FBSDSk6MxNKsZj2uZweBsa2nH5amyKnN6eN57"
@@ -440,6 +461,21 @@ required = false
 version = "v1"
 name = "MultiplyWithdrawCollateral"
 max_gas_spend = 200000
+
+# (Optional) Create the emissions destination ATA
+[[domains.tx_variations.instructions]]
+program = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+required = false
+
+# (Optional) Pyron: lendingAccountWithdrawEmissionsWithSession
+[[domains.tx_variations.instructions]]
+program = "PyRon8FBSDSk6MxNKsZj2uZweBsa2nH5amyKnN6eN57"
+required = false
+
+[[domains.tx_variations.instructions.data]]
+start_byte = 0
+data_type = { Bytes = { length = 8 } }
+constraint = { EqualTo = [{ Bytes = "5cd2ff4a6011c343" }] }
 
 # Pyron: lendingAccountWithdrawWithSession
 [[domains.tx_variations.instructions]]
